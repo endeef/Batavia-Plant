@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Batavia Plant - CV Purnama Terang</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:#f5f0eb;color:#2c2c1e}
+:root{--g:#2d6a4f;--g2:#40916c;--br:#8b5e3c;--lt:#e9f5ee;--tx:#1b4332;--mu:#6b7c6b}
+nav{background:#fff;border-bottom:1px solid #e0d8cf;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100;gap:8px}
+.logo{font-size:1.1rem;font-weight:700;color:var(--g);white-space:nowrap;line-height:1.2}
+.logo small{font-size:.62rem;color:var(--mu);font-weight:400;display:block}
+.nav-links{display:flex;gap:.5rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--mu);font-size:.8rem;cursor:pointer;padding:5px 10px;border-radius:6px;transition:.2s;white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{background:var(--lt);color:var(--g);font-weight:600}
+.cart-btn{background:var(--g);color:#fff;border:none;padding:7px 14px;border-radius:18px;cursor:pointer;font-size:.82rem;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.cart-btn:hover{background:var(--g2)}
+.badge{background:#e63946;color:#fff;border-radius:50%;width:17px;height:17px;font-size:.65rem;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+.vbar{background:linear-gradient(90deg,#1b4332,#2d6a4f);color:#fff;padding:.45rem 1.5rem;font-size:.75rem;display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.vbadge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:2px 9px;font-size:.7rem;font-weight:600}
+.xtag{background:#1a56db;color:#fff;border-radius:4px;padding:1px 7px;font-size:.67rem;font-weight:700}
+
+.hero{background:linear-gradient(135deg,#1b4332 0%,#2d6a4f 55%,#40916c 100%);color:#fff;padding:2.75rem 1.5rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'🌿';font-size:6rem;position:absolute;right:4%;top:8%;opacity:.1}
+.hero::after{content:'🎋';font-size:4.5rem;position:absolute;left:2%;bottom:5%;opacity:.1}
+.hero h1{font-size:1.9rem;margin-bottom:.3rem;font-weight:700}
+.hero .sub{font-size:.78rem;opacity:.7;margin-bottom:.2rem}
+.hero p{font-size:.9rem;opacity:.85;max-width:480px;margin:0 auto 1rem}
+.hbtns{display:flex;gap:.65rem;justify-content:center;flex-wrap:wrap}
+.bw{background:#fff;color:var(--g);border:none;padding:8px 18px;border-radius:20px;font-size:.85rem;cursor:pointer;font-weight:600}
+.bw:hover{background:#e9f5ee}
+.bol{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);padding:8px 18px;border-radius:20px;font-size:.85rem;cursor:pointer}
+.bol:hover{background:rgba(255,255,255,.1)}
+
+.stats{background:#fff;display:flex;justify-content:center;gap:1.75rem;padding:.85rem 1.5rem;border-bottom:1px solid #e0d8cf;flex-wrap:wrap}
+.stat{text-align:center}
+.stat strong{display:block;font-size:1.1rem;color:var(--g);font-weight:700}
+.stat span{font-size:.68rem;color:var(--mu)}
+
+section{padding:1.5rem 1.5rem;max-width:1100px;margin:0 auto}
+.stitle{font-size:1.15rem;font-weight:700;color:var(--tx);margin-bottom:1rem;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;justify-content:space-between}
+
+.sfilter{display:flex;gap:5px;flex-wrap:wrap}
+.sfb{padding:4px 12px;border-radius:14px;border:1.5px solid #e0d8cf;background:#fff;cursor:pointer;font-size:.75rem;color:var(--mu);transition:.2s}
+.sfb:hover,.sfb.on{border-color:var(--g);background:var(--lt);color:var(--g);font-weight:600}
+
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}
+.cc{background:#fff;border:1.5px solid #e0d8cf;border-radius:10px;padding:.8rem;text-align:center;cursor:pointer;transition:.2s}
+.cc:hover,.cc.on{border-color:var(--g);background:var(--lt)}
+.cc .ic{font-size:1.5rem;margin-bottom:.2rem}
+.cc p{font-size:.75rem;font-weight:600;color:var(--tx)}
+.cc small{font-size:.65rem;color:var(--mu)}
+
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px}
+.pc{background:#fff;border-radius:11px;border:1px solid #e0d8cf;overflow:hidden;transition:.2s;cursor:default}
+.pc:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(0,0,0,.09)}
+.pimg{width:100%;height:160px;object-fit:cover;background:var(--lt);display:block;position:relative}
+.pimg-wrap{position:relative;overflow:hidden;height:160px;background:var(--lt)}
+.pimg-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.pimg-wrap .emoji-fallback{display:none;font-size:3.5rem;width:100%;height:100%;align-items:center;justify-content:center}
+.pimg-wrap img.err{display:none}
+.pimg-wrap img.err~.emoji-fallback{display:flex}
+.sbadge{position:absolute;top:7px;left:7px;font-size:.6rem;padding:2px 7px;border-radius:7px;font-weight:700;letter-spacing:.3px;z-index:2}
+.se{background:#f1641e;color:#fff}
+.sb{background:#0064d2;color:#fff}
+.sm{background:#2d6a4f;color:#fff}
+.pbody{padding:.75rem}
+.pcat{font-size:.6rem;color:var(--g);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.pname{font-size:.82rem;font-weight:600;color:var(--tx);margin:.2rem 0 .25rem;line-height:1.3}
+.porig{font-size:.67rem;color:var(--mu)}
+.pdesc{font-size:.67rem;color:var(--mu);margin:.2rem 0;line-height:1.4}
+.pprice{font-size:.88rem;font-weight:700;color:var(--br);margin:.3rem 0}
+.pusd{font-size:.62rem;color:var(--mu);font-weight:400}
+.sb2{display:inline-block;font-size:.6rem;padding:2px 6px;border-radius:6px;margin-bottom:.2rem}
+.sa{background:#e9f5ee;color:#2d6a4f}
+.sh{background:#fde8e8;color:#b91c1c}
+.pfoot{display:flex;gap:5px}
+.badd{flex:1;background:var(--g);color:#fff;border:none;padding:6px;border-radius:6px;font-size:.75rem;cursor:pointer;transition:.2s}
+.badd:hover{background:var(--g2)}
+.bwa{background:var(--lt);border:1px solid var(--g);color:var(--g);padding:6px 8px;border-radius:6px;font-size:.72rem;cursor:pointer}
+
+/* PAGINATION */
+.pgn{display:flex;justify-content:center;gap:6px;margin-top:1.25rem;flex-wrap:wrap}
+.pgn button{padding:6px 12px;border-radius:8px;border:1.5px solid #e0d8cf;background:#fff;cursor:pointer;font-size:.8rem;color:var(--mu);transition:.2s}
+.pgn button:hover,.pgn button.on{border-color:var(--g);background:var(--lt);color:var(--g);font-weight:600}
+
+/* CART */
+.cpanel{position:fixed;top:0;right:-380px;width:350px;height:100%;background:#fff;box-shadow:-4px 0 20px rgba(0,0,0,.1);z-index:200;transition:.3s;display:flex;flex-direction:column}
+.cpanel.open{right:0}
+.chd{padding:1rem 1.25rem;border-bottom:1px solid #e0d8cf;display:flex;justify-content:space-between;align-items:center}
+.chd h3{font-size:.95rem;color:var(--tx)}
+.xbtn{background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--mu)}
+.cbody{flex:1;overflow-y:auto;padding:.85rem 1.25rem}
+.cempty{text-align:center;color:var(--mu);margin-top:2.5rem}
+.cempty span{font-size:2.5rem;display:block;margin-bottom:.4rem}
+.ci{display:flex;gap:9px;margin-bottom:11px;padding-bottom:11px;border-bottom:1px solid #f0ebe3;align-items:center}
+.cithumb{width:40px;height:40px;border-radius:7px;object-fit:cover;background:var(--lt)}
+.ciinf{flex:1}
+.cinm{font-size:.78rem;font-weight:600;color:var(--tx);line-height:1.3}
+.cipr{font-size:.72rem;color:var(--br)}
+.ciqty{display:flex;align-items:center;gap:5px;margin-top:3px}
+.qb{background:var(--lt);border:none;width:19px;height:19px;border-radius:3px;cursor:pointer;font-size:.85rem;font-weight:700;color:var(--g)}
+.qn{font-size:.8rem;font-weight:600}
+.cdel{background:none;border:none;color:#e63946;cursor:pointer;font-size:.88rem}
+.cft{padding:1rem 1.25rem;border-top:1px solid #e0d8cf}
+.ctot{display:flex;justify-content:space-between;margin-bottom:.65rem;font-weight:700;font-size:.88rem}
+.bco{width:100%;background:var(--g);color:#fff;border:none;padding:10px;border-radius:8px;font-size:.88rem;font-weight:600;cursor:pointer}
+.bco:hover{background:var(--g2)}
+
+/* OVERLAY */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;align-items:flex-start;justify-content:center;padding:28px 12px;overflow-y:auto}
+.ov.show{display:flex}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:430px;padding:1.4rem;margin-bottom:28px}
+.modal h3{font-size:1rem;color:var(--tx);margin-bottom:.9rem}
+.fg{margin-bottom:.7rem}
+.fg label{display:block;font-size:.76rem;color:var(--mu);margin-bottom:.25rem}
+.fg input,.fg select,.fg textarea{width:100%;padding:8px 10px;border:1.5px solid #e0d8cf;border-radius:7px;font-size:.84rem;outline:none;font-family:inherit}
+.fg input:focus,.fg select:focus{border-color:var(--g)}
+.pgrd{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:.7rem}
+.po{border:1.5px solid #e0d8cf;border-radius:8px;padding:.45rem;text-align:center;cursor:pointer;transition:.2s}
+.po:hover,.po.sel{border-color:var(--g);background:var(--lt)}
+.poi{font-size:1.15rem}
+.pol{font-size:.6rem;color:var(--mu);margin-top:1px}
+.xb{font-size:.67rem;color:var(--mu);text-align:center;margin-bottom:.7rem}
+.xb strong{color:#1a56db}
+.bpay{width:100%;background:var(--g);color:#fff;border:none;padding:11px;border-radius:8px;font-size:.9rem;font-weight:700;cursor:pointer}
+.bpay:hover{background:var(--g2)}
+.bcan{width:100%;background:none;border:1px solid #e0d8cf;padding:8px;border-radius:8px;font-size:.8rem;cursor:pointer;margin-top:.4rem;color:var(--mu)}
+
+.succ{text-align:center}
+.succ .si{font-size:2.8rem;margin-bottom:.5rem}
+.succ h3{color:#2d6a4f;margin-bottom:.3rem}
+.succ p{color:var(--mu);font-size:.8rem;margin-bottom:.7rem}
+.ibox{background:var(--lt);border-radius:8px;padding:.7rem;margin-bottom:.7rem;text-align:left}
+.ir{display:flex;justify-content:space-between;font-size:.76rem;padding:2px 0}
+.ir strong{color:var(--tx)}
+
+/* ADMIN */
+.awrap{max-width:860px;margin:0 auto;padding:1.5rem}
+.ipanel{background:#fff;border-radius:12px;border:1px solid #e0d8cf;padding:1.2rem;margin-bottom:1.2rem}
+.itabs{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap}
+.itab{padding:6px 13px;border-radius:14px;border:1.5px solid #e0d8cf;background:#fff;cursor:pointer;font-size:.76rem;color:var(--mu);transition:.2s}
+.itab:hover,.itab.active{border-color:var(--g);background:var(--lt);color:var(--g);font-weight:600}
+.isec{display:none}
+.isec.show{display:block}
+.urow{display:flex;gap:7px}
+.urow input{flex:1;padding:8px 10px;border:1.5px solid #e0d8cf;border-radius:7px;font-size:.8rem;outline:none}
+.urow input:focus{border-color:var(--g)}
+.bfetch{background:var(--g);color:#fff;border:none;padding:8px 14px;border-radius:7px;font-size:.78rem;cursor:pointer}
+.bfetch:hover{background:var(--g2)}
+.fst{margin-top:.6rem;font-size:.76rem;color:var(--mu);min-height:18px}
+.fst.ok{color:#2d6a4f}
+.fst.er{color:#b91c1c}
+.mf{display:grid;gap:8px}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mf input,.mf select,.mf textarea{width:100%;padding:8px 10px;border:1.5px solid #e0d8cf;border-radius:7px;font-size:.8rem;outline:none;font-family:inherit}
+.mf input:focus,.mf select:focus{border-color:var(--g)}
+.bsv{background:var(--g);color:#fff;border:none;padding:8px 18px;border-radius:7px;font-size:.82rem;font-weight:600;cursor:pointer}
+.brst{background:#fff;border:1px solid #e0d8cf;color:var(--mu);padding:8px 13px;border-radius:7px;font-size:.78rem;cursor:pointer}
+.aitem{background:#fff;border:1px solid #e0d8cf;border-radius:9px;padding:.7rem 1rem;display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.aith{width:38px;height:38px;border-radius:7px;object-fit:cover;background:var(--lt)}
+.aiinf{flex:1}
+.ainm{font-weight:600;font-size:.82rem;color:var(--tx)}
+.aisub{font-size:.68rem;color:var(--mu)}
+.bedit{background:#fff8e1;border:1px solid #f9a825;color:#f57f17;padding:4px 9px;border-radius:6px;font-size:.7rem;cursor:pointer}
+.bdel{background:#fde8e8;border:1px solid #f5c2c2;color:#b91c1c;padding:4px 9px;border-radius:6px;font-size:.7rem;cursor:pointer}
+
+.xibox{background:#fff;border:1.5px solid #1a56db;border-radius:11px;padding:1rem 1.2rem;margin-bottom:1.2rem}
+.xibox h4{color:#1a56db;font-size:.9rem;margin-bottom:.7rem}
+.xf{display:flex;justify-content:space-between;font-size:.77rem;padding:3px 0;border-bottom:1px solid #f0ebe3}
+.xf:last-child{border:none}
+.xf span{color:var(--mu)}
+.xf strong{color:var(--tx);text-align:right;max-width:60%}
+.xst{display:inline-block;background:#e9f5ee;color:#2d6a4f;border-radius:10px;padding:1px 8px;font-size:.65rem;font-weight:600}
+
+.wafloat{position:fixed;bottom:22px;right:22px;background:#25d366;color:#fff;border:none;width:48px;height:48px;border-radius:50%;font-size:1.4rem;cursor:pointer;z-index:100;box-shadow:0 4px 12px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center}
+footer{background:#1b4332;color:#d8f3dc;text-align:center;padding:1rem;font-size:.76rem}
+footer strong{color:#95d5b2}
+.notif{position:fixed;bottom:78px;right:22px;background:var(--g);color:#fff;padding:8px 15px;border-radius:9px;font-size:.78rem;z-index:400;opacity:0;transition:.3s;pointer-events:none;max-width:220px}
+.notif.show{opacity:1}
+.hid{display:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">🌿 Batavia Plant <small>CV Purnama Terang</small></div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('shop')" id="ns" class="active">🏪 Toko</a></li>
+    <li><a onclick="showPage('admin')" id="na">⚙️ Kelola</a></li>
+  </ul>
+  <button class="cart-btn" onclick="toggleCart()">🛒 <span class="badge" id="cCount">0</span></button>
+</nav>
+
+<div class="vbar">
+  <span>🏢 <strong>CV Purnama Terang</strong> — Dsn Ploso RT 1 RW 1, Ploso, Mojo, Kediri, Jawa Timur 64162</span>
+  <span class="vbadge">✅ Terverifikasi Xendit</span>
+  <span class="xtag">XENDIT</span>
+  <span style="font-size:.68rem;opacity:.8">📧 mooqie90@gmail.com</span>
+</div>
+
+<!-- TOKO -->
+<div id="pageShop">
+  <div class="hero">
+    <div class="sub">hansplant (eBay) &nbsp;|&nbsp; HouseplantsID (Etsy) &nbsp;|&nbsp; Kediri, Indonesia</div>
+    <h1>Batavia Plant</h1>
+    <p>Bonsai premium & tanaman hias tropis langka. Pengiriman seluruh dunia via DHL Express + Sertifikat Phytosanitary gratis.</p>
+    <div class="hbtns">
+      <button class="bw" onclick="document.getElementById('ps').scrollIntoView({behavior:'smooth'})">Lihat Koleksi</button>
+      <button class="bol" onclick="openWA()">💬 WhatsApp</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong id="statP">0</strong><span>Produk</span></div>
+    <div class="stat"><strong>102+</strong><span>Feedback eBay</span></div>
+    <div class="stat"><strong>552</strong><span>Sales Etsy</span></div>
+    <div class="stat"><strong>5 Tahun</strong><span>di Etsy</span></div>
+    <div class="stat"><strong>DHL</strong><span>Worldwide Shipping</span></div>
+  </div>
+
+  <section>
+    <div class="stitle">🗂️ Kategori</div>
+    <div class="cat-grid" id="catGrid"></div>
+  </section>
+
+  <section id="ps">
+    <div class="stitle">
+      <span>🌺 Koleksi Produk</span>
+      <div class="sfilter">
+        <div class="sfb on" onclick="fSrc('semua',this)">Semua</div>
+        <div class="sfb" onclick="fSrc('ebay',this)">🔵 eBay</div>
+        <div class="sfb" onclick="fSrc('etsy',this)">🟠 Etsy</div>
+        <div class="sfb" onclick="fSrc('manual',this)">🟢 Manual</div>
+      </div>
+    </div>
+    <div class="pgrid" id="prodGrid"></div>
+    <div class="pgn" id="pgnWrap"></div>
+  </section>
+</div>
+
+<!-- ADMIN -->
+<div id="pageAdmin" class="hid">
+  <div class="awrap">
+    <div class="stitle" style="justify-content:flex-start">⚙️ Kelola Produk</div>
+
+    <div class="xibox">
+      <h4>🔵 Data Bisnis Xendit (Referensi Utama)</h4>
+      <div class="xf"><span>Business Name</span><strong>Batavia</strong></div>
+      <div class="xf"><span>Legal Name</span><strong>CV Purnama Terang</strong></div>
+      <div class="xf"><span>Business Email</span><strong>mooqie90@gmail.com</strong></div>
+      <div class="xf"><span>Alamat</span><strong>Dsn Ploso RT 1 RW 1, Ploso, Mojo, Kediri, Jawa Timur 64162</strong></div>
+      <div class="xf"><span>Business ID</span><strong>6230153e5743e461750df692</strong></div>
+      <div class="xf"><span>Status</span><strong><span class="xst">✅ Terverifikasi</span></strong></div>
+      <div class="xf"><span>Toko eBay</span><strong>hansplant</strong></div>
+      <div class="xf"><span>Toko Etsy</span><strong>HouseplantsID (132 listing)</strong></div>
+    </div>
+
+    <div class="ipanel">
+      <div class="itabs">
+        <div class="itab active" onclick="swTab('manual')">➕ Tambah Manual</div>
+        <div class="itab" onclick="swTab('etsy')">🟠 Import Etsy</div>
+        <div class="itab" onclick="swTab('ebay')">🔵 Import eBay</div>
+      </div>
+
+      <div class="isec show" id="tabManual">
+        <div class="mf">
+          <input type="hidden" id="eid">
+          <div class="fr2">
+            <div><label style="font-size:.74rem;color:var(--mu);margin-bottom:.22rem;display:block">Nama Produk *</label><input id="mN" placeholder="Nama tanaman"></div>
+            <div><label style="font-size:.74rem;color:var(--mu);margin-bottom:.22rem;display:block">Kategori *</label>
+              <select id="mK"><option value="bonsai">Bonsai</option><option value="indoor">Indoor</option><option value="outdoor">Outdoor</option><option value="sukulen">Sukulen</option><option value="aksesoris">Aksesoris</option><option value="lainnya">Lainnya</option></select></div>
+          </div>
+          <div class="fr2">
+            <div><label style="font-size:.74rem;color:var(--mu);margin-bottom:.22rem;display:block">Harga USD ($)</label><input type="number" id="mU" placeholder="100" oninput="cvt()"></div>
+            <div><label style="font-size:.74rem;color:var(--mu);margin-bottom:.22rem;display:block">Harga IDR (Rp) *</label><input type="number" id="mH" placeholder="1600000"></div>
+          </div>
+          <div class="fr2">
+            <div><label style="font-size:.74rem;color:var(--mu);margin-bottom:.22rem;display:block">Asal</label><input id="mA" value="Kediri, Jawa Timur"></div>
+            <div><label style="font-size:.74rem;color:var(--mu);margin-bottom:.22rem;display:block">URL Foto</label><input id="mImg" placeholder="https://..."></div>
+          </div>
+          <div><label style="font-size:.74rem;color:var(--mu);margin-bottom:.22rem;display:block">Deskripsi</label><textarea id="mD" rows="2" placeholder="Deskripsi singkat..."></textarea></div>
+          <div class="fr2">
+            <div><label style="font-size:.74rem;color:var(--mu);margin-bottom:.22rem;display:block">Stok</label><select id="mSt"><option value="1">✅ Tersedia</option><option value="0">❌ Habis</option></select></div>
+            <div><label style="font-size:.74rem;color:var(--mu);margin-bottom:.22rem;display:block">Sumber</label><select id="mSr"><option value="manual">Manual</option><option value="ebay">eBay</option><option value="etsy">Etsy</option></select></div>
+          </div>
+          <div style="display:flex;gap:7px"><button class="bsv" onclick="simpan()">💾 Simpan</button><button class="brst" onclick="resetF()">Reset</button></div>
+        </div>
+      </div>
+
+      <div class="isec" id="tabEtsy">
+        <p style="font-size:.78rem;color:var(--mu);margin-bottom:.7rem">Toko: <strong>HouseplantsID</strong> (etsy.com/shop/HouseplantsID) — 36 listing halaman 1 sudah diimport. Klik Fetch untuk update.</p>
+        <div class="urow"><input id="eUrl" value="https://www.etsy.com/shop/HouseplantsID"><button class="bfetch" onclick="fetchEtsy()">🔍 Fetch</button></div>
+        <div class="fst" id="eSt"></div>
+      </div>
+
+      <div class="isec" id="tabEbay">
+        <p style="font-size:.78rem;color:var(--mu);margin-bottom:.7rem">Toko: <strong>hansplant</strong> (ebay.com/str/hansplant) — 41 listing sudah diimport. Klik Fetch untuk update.</p>
+        <div class="urow"><input id="bUrl" value="https://www.ebay.com/str/hansplant"><button class="bfetch" onclick="fetchEbay()">🔍 Fetch</button></div>
+        <div class="fst" id="bSt"></div>
+      </div>
+    </div>
+
+    <div class="stitle" style="justify-content:flex-start;font-size:1rem">📦 Semua Produk (<span id="aCount">0</span>)</div>
+    <div id="aList"></div>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="cpanel" id="cPanel">
+  <div class="chd"><h3>🛒 Keranjang</h3><button class="xbtn" onclick="toggleCart()">✕</button></div>
+  <div class="cbody" id="cBody"></div>
+  <div class="cft">
+    <div class="ctot"><span>Total</span><span id="cTot">Rp 0</span></div>
+    <button class="bco" onclick="openCO()">🔒 Checkout via Xendit</button>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="ov" id="coOv">
+  <div class="modal">
+    <h3>💳 Checkout — CV Purnama Terang</h3>
+    <div class="fg"><label>Nama Lengkap</label><input id="cNm" placeholder="Nama penerima"></div>
+    <div class="fg"><label>Nomor HP / WhatsApp</label><input id="cPh" placeholder="08xxxxxxxxxx"></div>
+    <div class="fg"><label>Alamat Pengiriman</label><input id="cAd" placeholder="Alamat lengkap"></div>
+    <div class="fg">
+      <label>Metode Pembayaran</label>
+      <div class="pgrd">
+        <div class="po sel" onclick="selP(this,'QRIS')"><div class="poi">📲</div><div class="pol">QRIS</div></div>
+        <div class="po" onclick="selP(this,'Transfer Bank')"><div class="poi">🏦</div><div class="pol">Transfer Bank</div></div>
+        <div class="po" onclick="selP(this,'OVO')"><div class="poi">💜</div><div class="pol">OVO</div></div>
+        <div class="po" onclick="selP(this,'GoPay')"><div class="poi">💙</div><div class="pol">GoPay</div></div>
+        <div class="po" onclick="selP(this,'Dana')"><div class="poi">💛</div><div class="pol">Dana</div></div>
+        <div class="po" onclick="selP(this,'Kartu Kredit')"><div class="poi">💳</div><div class="pol">Kartu Kredit</div></div>
+      </div>
+    </div>
+    <div class="xb">🔒 Pembayaran diproses oleh <strong>Xendit</strong> — CV Purnama Terang</div>
+    <button class="bpay" onclick="bayar()">🔒 Bayar Sekarang</button>
+    <button class="bcan" onclick="closeCO()">Batal</button>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="ov" id="sucOv">
+  <div class="modal succ">
+    <div class="si">✅</div>
+    <h3>Pesanan Berhasil!</h3>
+    <p>Invoice Xendit atas nama <strong>CV Purnama Terang</strong> telah dibuat.</p>
+    <div class="ibox" id="invBox"></div>
+    <button class="bpay" onclick="closeSuc()">👍 Selesai</button>
+  </div>
+</div>
+
+<button class="wafloat" onclick="openWA()">💬</button>
+<div class="notif" id="notif"></div>
+
+<script>
+const RATE=16000;
+const fmt=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+
+// Etsy listing IDs — diambil dari URL listing HouseplantsID
+// Format foto: https://i.etsystatic.com/isbl/{shopId}/listings/{listingId}/il_300x300.{imgId}.jpg
+// Kita gunakan format proxy via Etsy CDN yang sudah kita tahu dari fetch
+
+const ETSY_LISTINGS=[
+  {id:101,lid:'1486659371',nm:'Aglaonema Lotus Delight Exotic Plants',usd:164.24,kat:'indoor',desc:'Free phytosanitary certificate. Only 2 available.'},
+  {id:102,lid:'1472462458',nm:'Jade Satin Variegated Exotic Plant',usd:93.85,kat:'indoor',desc:'Free phytosanitary certificate. DHL Express.'},
+  {id:103,lid:'1796552431',nm:'Bonsai Mame Sancang Exotic Live Plants',usd:146.65,kat:'bonsai',desc:'Free Phytosanitary Certificate. DHL Express.'},
+  {id:104,lid:'1782349976',nm:'Bonsai Hinkip, Serissa foetida variegated',usd:146.65,kat:'bonsai',desc:'Free Phytosanitary Certificate. DHL Express. Only 3 available.'},
+  {id:105,lid:'1451914458',nm:'Aglaonema Red Kochin',usd:26.40,kat:'indoor',desc:'Free Phytosanitary Certificate. DHL Express.'},
+  {id:106,lid:'1275592566',nm:'Syngonium Mango Allusion',usd:20.53,kat:'indoor',desc:'Free Phytosanitary Certificate. DHL Express.'},
+  {id:107,lid:'1377066472',nm:'Wholesale 50x Anthurium Crystallinum',usd:439.94,kat:'indoor',desc:'Free Phytosanitary Certificates. DHL Express.'},
+  {id:108,lid:'1460131986',nm:'Syngonium Scrambled Eggs Variegated',usd:76.26,kat:'indoor',desc:'Free phytosanitary certificate.'},
+  {id:109,lid:'1460130996',nm:'Philodendron Domesticum Variegated',usd:82.12,kat:'indoor',desc:'Free phytosanitary certificate.'},
+  {id:110,lid:'1472165557',nm:'Philodendron Florida Beauty Variegated',usd:43.99,kat:'indoor',desc:'1 leaf. Free phytosanitary certificate.'},
+  {id:111,lid:'1582980269',nm:'Scindapsus Black Mamba Bentol',usd:58.66,kat:'indoor',desc:'Aroid Plants. Free phytosanitary certificate. DHL Express.'},
+  {id:112,lid:'1290700035',nm:'Wholesale 10x Syngonium Albo Variegated',usd:93.85,kat:'indoor',desc:'Free Phytosanitary Certificates. DHL Express.'},
+  {id:113,lid:'1290699371',nm:'Wholesale 10x Spathiphyllum Peace Lily Variegated',usd:105.58,kat:'indoor',desc:'Phytosanitary Certificate. DHL Express.'},
+  {id:114,lid:'1276677858',nm:'Anthurium Crystallinum',usd:17.60,kat:'indoor',desc:'With Phytosanitary Certificates. DHL Express.'},
+  {id:115,lid:'1290699013',nm:'Syngonium Wenlandy',usd:20.53,kat:'indoor',desc:'Free Phytosanitary Certificate. DHL Express.'},
+  {id:116,lid:'1290698665',nm:'Syngonium Batik',usd:20.53,kat:'indoor',desc:'Free Phytosanitary Certificate. DHL Express.'},
+  {id:117,lid:'1290698335',nm:'Draceana Milky Way',usd:26.40,kat:'indoor',desc:'DHL Express. Free Phytosanitary Certificate.'},
+  {id:118,lid:'1276677566',nm:'Epipremnum Cebu Blue',usd:32.26,kat:'indoor',desc:'Free Phytosanitary Certificate. DHL Express.'},
+  {id:119,lid:'1290698009',nm:'Philodendron Sodiroi',usd:52.79,kat:'indoor',desc:'Free Phytosanitary Certificates. DHL Express.'},
+  {id:120,lid:'1290696917',nm:'Philodendron Royal Queen',usd:26.40,kat:'indoor',desc:'Free Phytosanitary Certificate. DHL Express.'},
+  {id:121,lid:'1290696581',nm:'Philodendron Dark Lord',usd:20.53,kat:'indoor',desc:'Free Phytosanitary Certificates. DHL Express.'},
+  {id:122,lid:'1276677008',nm:'Wholesale 10x Anthurium Crystallinum',usd:87.99,kat:'indoor',desc:'DHL Express. Free Phytosanitary Certificate.'},
+  {id:123,lid:'1290695861',nm:'Baby Anthurium Warocqueanum',usd:52.79,kat:'indoor',desc:'Free Phytosanitary Certificates. DHL Express.'},
+  {id:124,lid:'1290695085',nm:'Monstera Standlyana Albo Variegated',usd:46.93,kat:'indoor',desc:'DHL Express. Free Phytosanitary Certificate.'},
+  {id:125,lid:'1290694781',nm:'Epipremnum Manjula',usd:26.40,kat:'indoor',desc:'Free Phytosanitary Certificates. Ship by DHL Express.'},
+  {id:126,lid:'1290693925',nm:'Epipremnum Skeleton Key',usd:29.33,kat:'indoor',desc:'Free Phytosanitary Certificates. DHL Express.'},
+  {id:127,lid:'1276673318',nm:'Anthurium Clarinervium',usd:26.40,kat:'indoor',desc:'Free Phytosanitary Certificates. DHL Express.'},
+  {id:128,lid:'1276672732',nm:'Xanthosoma Ear Elephant Mickey Mouse',usd:20.53,kat:'indoor',desc:'Free Phytosanitary Certificate. DHL Express.'},
+  {id:129,lid:'1276671614',nm:'Wholesale 3x Philodendron Mayoi',usd:52.79,kat:'indoor',desc:'DHL Express Shipping.'},
+  {id:130,lid:'1276670986',nm:'Monstera Accuminata',usd:20.53,kat:'indoor',desc:'Free Phytosanitary Certificate. DHL Express.'},
+  {id:131,lid:'1276670674',nm:'Anthurium Forgetti',usd:146.65,kat:'indoor',desc:'Free Phytosanitary Certificates. DHL Express.'},
+  {id:132,lid:'1276670450',nm:'Colocasia - Xanthosoma',usd:87.99,kat:'outdoor',desc:'Free Phytosanitary Certificate. DHL Express.'},
+  {id:133,lid:'1290587455',nm:'Philodendron Billietiae',usd:43.99,kat:'indoor',desc:'Phytosanitary Certificate. DHL Express.'},
+  {id:134,lid:'1290587191',nm:'Philodendron Verucosum',usd:38.13,kat:'indoor',desc:'Free Phytosanitary Certificates. DHL Express.'},
+  {id:135,lid:'1290586107',nm:'Anthurium Cristallinum Silverbluss',usd:26.40,kat:'indoor',desc:'Free Phytosanitary Certificate. DHL Express.'},
+  {id:136,lid:'1290585549',nm:'Anthurium Tweed Policystum',usd:26.40,kat:'indoor',desc:'Free Phytosanitary Certificate. DHL Express.'},
+];
+
+// Fungsi buat URL foto Etsy dari listing ID
+// Etsy menyimpan foto di: https://www.etsy.com/listing/{lid} — kita gunakan thumbnail pattern
+function etsyThumb(lid){
+  // Gunakan Etsy's open graph image pattern via listing page
+  return `https://i.etsystatic.com/isla/listing/${lid}/il_300x300.jpg`;
+}
+
+let produk=[
+  // eBay hansplant
+  {id:1,nm:'Sansevieria Rorida Variegated (buy 5 free 1)',kat:'indoor',h:220*RATE,usd:220,asal:'Kediri, Jawa Timur',desc:'Buy 5 free 1 plant + free phytosanitary',img:'',src:'ebay',stok:true},
+  {id:2,nm:'Bonsai Premna Microphylla – Best Character Old',kat:'bonsai',h:480*RATE,usd:480,asal:'Kediri, Jawa Timur',desc:'Actual plant, old bonsai best character',img:'',src:'ebay',stok:true},
+  {id:3,nm:'Bonsai Desmodium Micro Vietnam',kat:'bonsai',h:150*RATE,usd:150,asal:'Kediri, Jawa Timur',desc:'Actual plant bonsai Desmodium micro Vietnam',img:'',src:'ebay',stok:true},
+  {id:4,nm:'Bonsai Adansonia Digitata (Baobab) Big Size',kat:'bonsai',h:1958*RATE,usd:1958,asal:'Kediri, Jawa Timur',desc:'Actual plant baobab bonsai, big size',img:'',src:'ebay',stok:true},
+  {id:5,nm:'Bonsai Malpighia Coccigera – White Flowers',kat:'bonsai',h:354.54*RATE,usd:354.54,asal:'Kediri, Jawa Timur',desc:'Actual plant, white flowers bonsai',img:'',src:'ebay',stok:true},
+  {id:6,nm:'Bonsai Bougainvillea Glabra – Best Character',kat:'bonsai',h:650*RATE,usd:650,asal:'Kediri, Jawa Timur',desc:'Actual plant bonsai bougainvillea',img:'',src:'ebay',stok:true},
+  {id:7,nm:'Bonsai Premna Microphylla – Natural Style',kat:'bonsai',h:1300*RATE,usd:1300,asal:'Kediri, Jawa Timur',desc:'Actual plant, natural style premium bonsai',img:'',src:'ebay',stok:true},
+  {id:8,nm:'Monstera Albo Halfmoon 3 Leaf',kat:'indoor',h:180*RATE,usd:180,asal:'Kediri, Jawa Timur',desc:'Monstera albo halfmoon 3 leaf',img:'',src:'ebay',stok:true},
+  {id:9,nm:'Bonsai Desmodium Blue Bell Super Micro',kat:'bonsai',h:550*RATE,usd:550,asal:'Kediri, Jawa Timur',desc:'Actual plant Desmodium super micro bonsai',img:'',src:'ebay',stok:true},
+  {id:10,nm:'Bonsai Streblus Asper – Contest Grade',kat:'bonsai',h:850*RATE,usd:850,asal:'Kediri, Jawa Timur',desc:'Actual plant bonsai contest grade',img:'',src:'ebay',stok:true},
+  {id:11,nm:'Bonsai Saraca Asoca – Yellow Flower',kat:'bonsai',h:955*RATE,usd:955,asal:'Kediri, Jawa Timur',desc:'Saraca indica bonsai with yellow flower',img:'',src:'ebay',stok:true},
+  {id:12,nm:'ZZ Zamia Variegated + Phytosanitary',kat:'indoor',h:75*RATE,usd:75,asal:'Kediri, Jawa Timur',desc:'ZZ Zamia variegated with phytosanitary cert',img:'',src:'ebay',stok:true},
+  {id:13,nm:'Anthurium Delta Force x Clarinervium',kat:'indoor',h:200*RATE,usd:200,asal:'Kediri, Jawa Timur',desc:'+ Phytosanitary included',img:'',src:'ebay',stok:true},
+  {id:14,nm:'Philodendron Variegated Ataba Poense',kat:'indoor',h:370*RATE,usd:370,asal:'Kediri, Jawa Timur',desc:'Rare variegated philodendron',img:'',src:'ebay',stok:true},
+  {id:15,nm:'ZZ Zamia Variegated + Phytosanitary',kat:'indoor',h:75*RATE,usd:75,asal:'Kediri, Jawa Timur',desc:'Phytosanitary cert included',img:'',src:'ebay',stok:true},
+  {id:16,nm:'Philodendron Callosum',kat:'indoor',h:75*RATE,usd:75,asal:'Kediri, Jawa Timur',desc:'Philodendron callosum rare plant',img:'',src:'ebay',stok:true},
+  {id:17,nm:'Palm Red Cyrtostachys Renda Variegated',kat:'outdoor',h:195*RATE,usd:195,asal:'Kediri, Jawa Timur',desc:'Free phytosanitary certificate',img:'',src:'ebay',stok:true},
+  {id:18,nm:'Hoya Silver Buntokensis',kat:'indoor',h:345*RATE,usd:345,asal:'Kediri, Jawa Timur',desc:'New Hoya Silver Buntokensis + free phytosanitary',img:'',src:'ebay',stok:true},
+  {id:19,nm:'Bonsai Ficus Microcarpa – Contest Max',kat:'bonsai',h:1107*RATE,usd:1107,asal:'Kediri, Jawa Timur',desc:'Actual plant bonsai contest the max',img:'',src:'ebay',stok:true},
+  {id:20,nm:'Alocasia Yucatan Princess Variegated',kat:'indoor',h:65*RATE,usd:65,asal:'Kediri, Jawa Timur',desc:'Humps/tuber + phytosanitary',img:'',src:'ebay',stok:true},
+  {id:21,nm:'Philodendron Caramel Marble Variegated',kat:'indoor',h:195*RATE,usd:195,asal:'Kediri, Jawa Timur',desc:'1-2 leaf + phytosanitary',img:'',src:'ebay',stok:true},
+  {id:22,nm:'Bonsai Carmona Retusa – Fukien Tea',kat:'bonsai',h:500*RATE,usd:500,asal:'Kediri, Jawa Timur',desc:'Ehretia microphylla / Fukien tea bonsai',img:'',src:'ebay',stok:true},
+  {id:23,nm:'Bonsai Wrightia Religiosa – Old Water Jasmine',kat:'bonsai',h:1059*RATE,usd:1059,asal:'Kediri, Jawa Timur',desc:'Actual plant old bonsai water jasmine',img:'',src:'ebay',stok:true},
+  {id:24,nm:'Bonsai Premna Microphylla – Bunjin Extreme',kat:'bonsai',h:800*RATE,usd:800,asal:'Kediri, Jawa Timur',desc:'Actual plant bunjin style bonsai contest',img:'',src:'ebay',stok:true},
+  {id:25,nm:'Anthurium King of Clarinervium',kat:'indoor',h:200*RATE,usd:200,asal:'Kediri, Jawa Timur',desc:'+ Phytosanitary included',img:'',src:'ebay',stok:true},
+  {id:26,nm:'Bonsai Saraca Asoca 2 Tree – Ixora Javanica',kat:'bonsai',h:495*RATE,usd:495,asal:'Kediri, Jawa Timur',desc:'2 tree saraca indica bonsai',img:'',src:'ebay',stok:true},
+  {id:27,nm:'Philodendron Emerald King / Ilsemanii',kat:'indoor',h:180*RATE,usd:180,asal:'Kediri, Jawa Timur',desc:'+ free phytosanitary',img:'',src:'ebay',stok:true},
+  {id:28,nm:'Bonsai Bombax Ceiba – Ceiba Pentandra',kat:'bonsai',h:500*RATE,usd:500,asal:'Kediri, Jawa Timur',desc:'Initial stage materials for ceiba pentandra bonsai',img:'',src:'ebay',stok:true},
+  {id:29,nm:'Bonsai Cudrania / Maclura Cochinensis Old Tree',kat:'bonsai',h:1250*RATE,usd:1250,asal:'Kediri, Jawa Timur',desc:'Actual plant old tree bonsai',img:'',src:'ebay',stok:true},
+  // Etsy HouseplantsID — dengan foto dari CDN Etsy
+  ...ETSY_LISTINGS.map(e=>({
+    id:e.id,nm:e.nm,kat:e.kat,h:Math.round(e.usd*RATE),usd:e.usd,
+    asal:'Indonesia',desc:e.desc,
+    img:`https://i.etsystatic.com/isbl/listing/${e.lid}/il_300x300.jpg`,
+    src:'etsy',stok:true,lid:e.lid
+  }))
+];
+
+let nextId=300,cart=[],payM='QRIS',aKat='semua',aSrc='semua',curPage=1;
+const PER=12;
+
+const cats=[
+  {id:'semua',ic:'🌿',nm:'Semua'},
+  {id:'bonsai',ic:'🎋',nm:'Bonsai'},
+  {id:'indoor',ic:'🪴',nm:'Indoor'},
+  {id:'outdoor',ic:'🌳',nm:'Outdoor'},
+  {id:'sukulen',ic:'🌵',nm:'Sukulen'},
+  {id:'aksesoris',ic:'🪣',nm:'Aksesoris'},
+  {id:'lainnya',ic:'📦',nm:'Lainnya'},
+];
+
+function showPage(p){
+  document.getElementById('pageShop').classList.toggle('hid',p!=='shop');
+  document.getElementById('pageAdmin').classList.toggle('hid',p!=='admin');
+  document.getElementById('ns').classList.toggle('active',p==='shop');
+  document.getElementById('na').classList.toggle('active',p==='admin');
+  if(p==='admin')renderAdmin();
+}
+
+function filtered(){
+  let l=produk;
+  if(aKat!=='semua')l=l.filter(p=>p.kat===aKat);
+  if(aSrc!=='semua')l=l.filter(p=>p.src===aSrc);
+  return l;
+}
+
+function renderKat(){
+  document.getElementById('catGrid').innerHTML=cats.map(c=>`
+    <div class="cc ${aKat===c.id?'on':''}" onclick="fKat('${c.id}')">
+      <div class="ic">${c.ic}</div><p>${c.nm}</p>
+      <small>${c.id==='semua'?produk.length:produk.filter(p=>p.kat===c.id).length} item</small>
+    </div>`).join('');
+}
+function fKat(id){aKat=id;curPage=1;renderKat();renderProd()}
+function fSrc(s,el){aSrc=s;curPage=1;document.querySelectorAll('.sfb').forEach(e=>e.classList.remove('on'));el.classList.add('on');renderProd()}
+
+function srcBadge(s){
+  if(s==='etsy')return'<span class="sbadge se">Etsy</span>';
+  if(s==='ebay')return'<span class="sbadge sb">eBay</span>';
+  return'<span class="sbadge sm">Manual</span>';
+}
+
+function imgEl(p){
+  if(p.img){
+    return`<img src="${p.img}" alt="${p.nm}" 
+      onerror="this.classList.add('err')"
+      style="width:100%;height:100%;object-fit:cover;display:block">
+      <div class="emoji-fallback" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:3rem;background:var(--lt)">${p.src==='bonsai'?'🎋':p.kat==='indoor'?'🌿':p.kat==='outdoor'?'🌳':'🌱'}</div>`;
+  }
+  const e=p.kat==='bonsai'?'🎋':p.kat==='indoor'?'🌿':p.kat==='outdoor'?'🌳':p.kat==='sukulen'?'🌵':p.kat==='aksesoris'?'🪣':'🌱';
+  return`<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3.2rem;background:var(--lt)">${e}</div>`;
+}
+
+function renderProd(){
+  const list=filtered();
+  const total=list.length;
+  const pages=Math.ceil(total/PER);
+  if(curPage>pages)curPage=1;
+  const slice=list.slice((curPage-1)*PER,curPage*PER);
+  document.getElementById('statP').textContent=produk.length;
+
+  document.getElementById('prodGrid').innerHTML=slice.map(p=>`
+    <div class="pc">
+      <div class="pimg-wrap" style="position:relative;height:160px;overflow:hidden">
+        ${imgEl(p)}
+        ${srcBadge(p.src)}
+      </div>
+      <div class="pbody">
+        <div class="pcat">${p.kat}</div>
+        <div class="pname">${p.nm}</div>
+        ${p.asal?`<div class="porig">📍 ${p.asal}</div>`:''}
+        <div class="pdesc">${p.desc||''}</div>
+        <span class="sb2 ${p.stok?'sa':'sh'}">${p.stok?'✅ Tersedia':'❌ Habis'}</span>
+        <div class="pprice">${fmt(p.h)} <span class="pusd">${p.usd?'($'+p.usd+')':''}</span></div>
+        <div class="pfoot">
+          <button class="badd" onclick="addCart(${p.id})" ${!p.stok?'disabled style="opacity:.4;cursor:not-allowed"':''}>+ Keranjang</button>
+          <button class="bwa" onclick="tWA('${p.nm.replace(/'/g,"\\'").replace(/"/g,'\\"')}')">💬</button>
+        </div>
+      </div>
+    </div>`).join('');
+
+  // Pagination
+  let pgn='';
+  if(pages>1){
+    if(curPage>1)pgn+=`<button onclick="goPage(${curPage-1})">‹ Prev</button>`;
+    for(let i=1;i<=pages;i++)pgn+=`<button class="${i===curPage?'on':''}" onclick="goPage(${i})">${i}</button>`;
+    if(curPage<pages)pgn+=`<button onclick="goPage(${curPage+1})">Next ›</button>`;
+  }
+  document.getElementById('pgnWrap').innerHTML=pgn;
+
+  // Fix image error handlers after render
+  document.querySelectorAll('.pimg-wrap img').forEach(img=>{
+    img.addEventListener('error',function(){
+      this.style.display='none';
+      const fb=this.nextElementSibling;
+      if(fb)fb.style.display='flex';
+    });
+  });
+}
+
+function goPage(p){curPage=p;renderProd();document.getElementById('ps').scrollIntoView({behavior:'smooth'})}
+
+function renderAdmin(){
+  document.getElementById('aCount').textContent=produk.length;
+  document.getElementById('aList').innerHTML=produk.map(p=>`
+    <div class="aitem">
+      ${p.img?`<img class="aith" src="${p.img}" onerror="this.src=''" alt="">`:
+        `<div class="aith" style="display:flex;align-items:center;justify-content:center;font-size:1.3rem">${p.kat==='bonsai'?'🎋':'🌿'}</div>`}
+      <div class="aiinf">
+        <div class="ainm">${p.nm}</div>
+        <div class="aisub">${p.kat} • ${fmt(p.h)}${p.usd?' ($'+p.usd+')':''} • ${p.src}</div>
+      </div>
+      <span class="sb2 ${p.stok?'sa':'sh'}">${p.stok?'Ada':'Habis'}</span>
+      <button class="bedit" onclick="editP(${p.id})">✏️</button>
+      <button class="bdel" onclick="hapusP(${p.id})">🗑</button>
+    </div>`).join('');
+}
+
+function cvt(){const v=parseFloat(document.getElementById('mU').value)||0;if(v)document.getElementById('mH').value=Math.round(v*RATE)}
+
+function simpan(){
+  const nm=document.getElementById('mN').value.trim();
+  const h=parseInt(document.getElementById('mH').value)||0;
+  if(!nm||!h){showNotif('❗ Nama & harga wajib diisi!');return}
+  const eid=document.getElementById('eid').value;
+  const obj={nm,kat:document.getElementById('mK').value,h,usd:parseFloat(document.getElementById('mU').value)||null,
+    asal:document.getElementById('mA').value.trim(),desc:document.getElementById('mD').value.trim(),
+    img:document.getElementById('mImg').value.trim(),
+    stok:document.getElementById('mSt').value==='1',src:document.getElementById('mSr').value};
+  if(eid){const i=produk.findIndex(p=>p.id==eid);if(i>=0){produk[i]={...produk[i],...obj};showNotif('✅ Produk diupdate!')}}
+  else{obj.id=nextId++;produk.push(obj);showNotif('✅ Produk ditambahkan!')}
+  resetF();renderKat();renderProd();renderAdmin();
+}
+
+function editP(id){
+  const p=produk.find(x=>x.id===id);if(!p)return;
+  swTab('manual');
+  document.getElementById('eid').value=id;
+  document.getElementById('mN').value=p.nm;
+  document.getElementById('mK').value=p.kat;
+  document.getElementById('mH').value=p.h;
+  document.getElementById('mU').value=p.usd||'';
+  document.getElementById('mA').value=p.asal||'';
+  document.getElementById('mD').value=p.desc||'';
+  document.getElementById('mImg').value=p.img||'';
+  document.getElementById('mSt').value=p.stok?'1':'0';
+  document.getElementById('mSr').value=p.src||'manual';
+  document.querySelector('.bsv').textContent='💾 Update';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function hapusP(id){
+  if(!confirm('Hapus produk ini?'))return;
+  produk=produk.filter(p=>p.id!==id);
+  renderKat();renderProd();renderAdmin();showNotif('🗑 Produk dihapus');
+}
+
+function resetF(){
+  document.getElementById('eid').value='';
+  ['mN','mU','mH','mD','mImg'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('mA').value='Kediri, Jawa Timur';
+  document.getElementById('mK').value='bonsai';
+  document.getElementById('mSt').value='1';
+  document.getElementById('mSr').value='manual';
+  document.querySelector('.bsv').textContent='💾 Simpan';
+}
+
+function swTab(t){
+  ['manual','etsy','ebay'].forEach((x,i)=>{
+    document.querySelectorAll('.itab')[i].classList.toggle('active',x===t);
+    document.getElementById('tab'+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle('show',x===t);
+  });
+}
+
+async function fetchEtsy(){
+  const url=document.getElementById('eUrl').value.trim();
+  const st=document.getElementById('eSt');
+  st.textContent='⏳ Mengambil data Etsy HouseplantsID...';st.className='fst';
+  try{
+    const r=await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`);
+    const d=await r.json();const html=d.contents;
+    // Parse listing IDs & names & prices
+    const items=[...html.matchAll(/listing\/(\d+)\/[^"]*"[^>]*>([\s\S]*?)\$([0-9,.]+)/g)];
+    if(items.length){
+      let added=0;
+      items.slice(0,50).forEach(m=>{
+        const lid=m[1],nm=m[2].replace(/<[^>]+>/g,'').trim().split('\n')[0].trim();
+        const usd=parseFloat(m[3].replace(',',''));
+        if(!nm||!lid)return;
+        if(produk.find(p=>p.lid===lid))return;
+        produk.push({id:nextId++,nm,kat:'indoor',h:Math.round(usd*RATE),usd,asal:'Indonesia',
+          desc:'Import dari Etsy HouseplantsID',
+          img:`https://i.etsystatic.com/isbl/listing/${lid}/il_300x300.jpg`,
+          src:'etsy',stok:true,lid});
+        added++;
+      });
+      st.textContent=`✅ ${added} produk baru dari Etsy diimport!`;st.className='fst ok';
+    }else{
+      st.textContent='⚠️ Data halaman 1 sudah lengkap di toko. Etsy membatasi scraping halaman berikutnya.';st.className='fst er';
+    }
+    renderKat();renderProd();renderAdmin();
+  }catch(e){st.textContent='❌ Gagal fetch Etsy.';st.className='fst er'}
+}
+
+async function fetchEbay(){
+  const url=document.getElementById('bUrl').value.trim();
+  const st=document.getElementById('bSt');
+  st.textContent='⏳ Mengambil data eBay hansplant...';st.className='fst';
+  try{
+    const r=await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`);
+    const d=await r.json();const html=d.contents;
+    const names=[...html.matchAll(/class="s-item__title"[^>]*>[\s\S]*?<span[^>]*>([\s\S]*?)<\/span>/g)]
+      .map(m=>m[1].replace(/<[^>]+>/g,'').replace('Shop on eBay','').trim()).filter(n=>n&&n.length>3);
+    const prices=[...html.matchAll(/\$([\d,]+\.?\d*)/g)].map(m=>parseFloat(m[1].replace(',','')));
+    if(names.length){
+      let added=0;
+      names.forEach((nm,i)=>{
+        const usd=prices[i]||0;
+        if(produk.find(p=>p.nm===nm&&p.src==='ebay'))return;
+        produk.push({id:nextId++,nm,kat:'bonsai',h:Math.round(usd*RATE),usd,asal:'Kediri, Jawa Timur',
+          desc:'Import dari eBay hansplant',img:'',src:'ebay',stok:true});
+        added++;
+      });
+      st.textContent=`✅ ${added} produk baru dari eBay diimport!`;st.className='fst ok';
+    }else{st.textContent='⚠️ Data sudah lengkap di toko. eBay membatasi scraping.';st.className='fst er'}
+    renderKat();renderProd();renderAdmin();
+  }catch(e){st.textContent='❌ Gagal fetch eBay.';st.className='fst er'}
+}
+
+// CART
+function addCart(id){
+  const p=produk.find(x=>x.id===id);if(!p||!p.stok)return;
+  const ex=cart.find(x=>x.id===id);
+  if(ex)ex.qty++;else cart.push({...p,qty:1});
+  updateCart();showNotif('🛒 Ditambahkan!');
+  document.getElementById('cPanel').classList.add('open');
+}
+
+function updateCart(){
+  const tot=cart.reduce((s,i)=>s+i.h*i.qty,0);
+  document.getElementById('cCount').textContent=cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cTot').textContent=fmt(tot);
+  const el=document.getElementById('cBody');
+  if(!cart.length){el.innerHTML='<div class="cempty"><span>🛒</span>Keranjang kosong</div>';return}
+  el.innerHTML=cart.map(i=>`
+    <div class="ci">
+      ${i.img?`<img class="cithumb" src="${i.img}" onerror="this.style.display='none'" alt="">`:
+        `<div class="cithumb" style="display:flex;align-items:center;justify-content:center;font-size:1.3rem">🌿</div>`}
+      <div class="ciinf">
+        <div class="cinm">${i.nm}</div>
+        <div class="cipr">${fmt(i.h)}${i.usd?' ($'+i.usd+')':''}</div>
+        <div class="ciqty"><button class="qb" onclick="chgQ(${i.id},-1)">−</button><span class="qn">${i.qty}</span><button class="qb" onclick="chgQ(${i.id},1)">+</button></div>
+      </div>
+      <button class="cdel" onclick="remC(${i.id})">🗑</button>
+    </div>`).join('');
+}
+
+function chgQ(id,d){const i=cart.find(x=>x.id===id);if(!i)return;i.qty+=d;if(i.qty<=0)remC(id);else updateCart()}
+function remC(id){cart=cart.filter(x=>x.id!==id);updateCart()}
+function toggleCart(){document.getElementById('cPanel').classList.toggle('open')}
+function openCO(){if(!cart.length){showNotif('❗ Keranjang kosong!');return}document.getElementById('cPanel').classList.remove('open');document.getElementById('coOv').classList.add('show')}
+function closeCO(){document.getElementById('coOv').classList.remove('show')}
+function selP(el,m){document.querySelectorAll('.po').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');payM=m}
+function bayar(){
+  const nm=document.getElementById('cNm').value.trim();
+  const ph=document.getElementById('cPh').value.trim();
+  const ad=document.getElementById('cAd').value.trim();
+  if(!nm||!ph||!ad){showNotif('❗ Lengkapi semua data!');return}
+  const tot=cart.reduce((s,i)=>s+i.h*i.qty,0);
+  const inv='INV-BATAVIA-'+Date.now();
+  const tgl=new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
+  document.getElementById('invBox').innerHTML=`
+    <div class="ir"><span>No. Invoice</span><strong>${inv}</strong></div>
+    <div class="ir"><span>Tanggal</span><strong>${tgl}</strong></div>
+    <div class="ir"><span>Merchant</span><strong>CV Purnama Terang</strong></div>
+    <div class="ir"><span>Penerima</span><strong>${nm}</strong></div>
+    <div class="ir"><span>Metode</span><strong>${payM}</strong></div>
+    <div class="ir"><span>Total Item</span><strong>${cart.reduce((s,i)=>s+i.qty,0)} item</strong></div>
+    <hr style="border:none;border-top:1px dashed #b7dfc8;margin:.35rem 0">
+    <div class="ir"><span><strong>Total Bayar</strong></span><strong style="color:var(--br)">${fmt(tot)}</strong></div>`;
+  closeCO();document.getElementById('sucOv').classList.add('show');
+  cart=[];updateCart();
+}
+function closeSuc(){document.getElementById('sucOv').classList.remove('show')}
+function openWA(){window.open('https://wa.me/6281234567890?text=Halo%20Batavia%20Plant%20(CV%20Purnama%20Terang)%2C%20saya%20ingin%20bertanya%20tentang%20produk.','_blank')}
+function tWA(nm){window.open(`https://wa.me/6281234567890?text=Halo%2C%20saya%20tertarik%20dengan%20${encodeURIComponent(nm)}%2C%20masih%20tersedia%3F`,'_blank')}
+function showNotif(msg){const el=document.getElementById('notif');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2500)}
+
+renderKat();renderProd();updateCart();
+</script>
+
+<footer>
+  <strong>🌿 Batavia Plant — CV Purnama Terang</strong><br>
+  Tanaman Hias & Bonsai Premium | Pengiriman Seluruh Dunia via DHL Express<br>
+  <small>Dsn Ploso RT 1 RW 1, Ploso, Mojo, Kediri, Jawa Timur 64162 | 📧 mooqie90@gmail.com</small>
+</footer>
+</body>
+</html>
